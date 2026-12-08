@@ -554,3 +554,53 @@ img {
     }
 
 }
+
+
+/* ---------- AI USE STATEMENT ---------- */
+.ai-use-list {
+    max-width: 780px;
+    margin: 30px auto 40px;
+}
+
+.ai-use-entry {
+    padding: 0 0 28px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+}
+
+.ai-use-entry:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.ai-use-entry h2 {
+    color: var(--text);
+    font-size: 1.1rem;
+    font-weight: 650;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+.ai-use-entry p {
+    color: var(--text-secondary);
+    font-size: 0.98rem;
+    line-height: 1.8;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.ai-use-entry p:last-child {
+    margin-bottom: 0;
+}
+
+.ai-use-entry strong {
+    color: var(--text);
+    font-weight: 650;
+}
+
+.ai-use-entry a {
+    color: var(--accent-hover);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
