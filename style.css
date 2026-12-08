@@ -342,6 +342,30 @@ img {
 }
 
 
+/* ---------- MATHEMATICAL EQUATIONS ---------- */
+
+.equation-container {
+    width: 100%;
+    overflow-x: auto;
+    margin: 24px 0 28px;
+    padding: 24px 12px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.equation-container math {
+    font-size: 1.35rem;
+    min-width: max-content;
+    margin: 0 auto;
+}
+
+.essay-paragraphs math[display="inline"] {
+    font-size: 1.05em;
+}
+
+
 /* ---------- WORKS CITED ---------- */
 
 .works-cited-section {
