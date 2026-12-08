@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Generative AI — Lee's portfolio">
+    <meta name="description" content="Generative AI essay for Lee's AI portfolio">
     <title>Generative AI | Lee</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -23,25 +24,98 @@
     <main>
         <section class="outcome-page">
             <p class="label">OUTCOME 05</p>
-
             <h1>Generative AI</h1>
-
             <h2 class="outcome-subtitle">
-                Describe how generative AI and large language models operate at a conceptual level and evaluate their appropriate use.
+                Explain how generative AI models process language and represent words through numerical structures.
             </h2>
 
-            <div id="essay-content"
-                 class="essay-content"
-                 data-outcome="generative">
-            </div>
+            <article class="essay-content">
+                <h2 class="essay-title">Generative AI</h2>
 
-            <a href="index.html" class="button-outline">
-                ← Back to Home
-            </a>
+                <div class="essay-paragraphs">
+                    <p>
+                        GPT stands for <strong>Generative Pre-trained Transformer</strong>, a type of language model that has become an important part of modern generative AI. I have some personal experience with GPT models because I have experimented with developing one from scratch. Through this experience and our lectures, I became especially interested in how computers process human language. Unlike humans, computers do not directly read words as we do; they process numerical representations of text. In this essay, I will explore two important concepts behind this process: <strong>tokenization</strong>, which converts text into numerical token IDs, and <strong>Word2Vec</strong>, which demonstrates how words can be represented as numerical vectors based on their relationships with other words.
+                    </p>
+
+                    <h3 class="essay-section-heading">Tokenization</h3>
+
+                    <p>
+                        Even a powerful GPT model depends on a tokenizer that can effectively convert text into tokens.
+                    </p>
+
+                    <p>
+                        Tokenization is the process of breaking text into smaller units and mapping those units to numerical IDs. I have experimented with SentencePiece and Byte Pair Encoding (BPE). One important distinction is that SentencePiece is a tokenizer framework that supports different algorithms, including BPE and Unigram. Both can be used to divide text into subword units and map those units to numerical IDs (Google, "SentencePiece").
+                    </p>
+
+                    <p>
+                        For example, the string “Hello World!” might be divided into smaller pieces such as “He”, “llo”, “ World”, and “!”. These are only illustrative examples; the actual result depends on the tokenizer's vocabulary and learned rules.
+                    </p>
+
+                    <p>
+                        GPT-2, for instance, uses byte-level BPE. The process begins with individual byte values as its basic vocabulary. During training, the algorithm repeatedly finds frequent pairs of adjacent units and merges them into new units. Over many iterations, frequent sequences gradually become single vocabulary entries, while less common sequences remain split into smaller pieces.
+                    </p>
+
+                    <p>
+                        For example, before the merging process, “Hello World!” is represented by a sequence of individual byte values. After BPE training, common combinations can be merged, allowing the same text to be represented with fewer tokens.
+                    </p>
+
+                    <p>
+                        As Kumar (2026) explains, BPE starts with small symbols and builds a ranked list of learned merge rules. When two adjacent pieces have a merge rule, the tokenizer joins them. Frequent byte sequences can eventually become one vocabulary token, while less common sequences remain split. Importantly, this process works with byte sequences rather than meanings. The tokenizer does not understand that “hello” is a greeting; it only follows the merge rules it learned. Once the merge list is fixed, encoding the same text with the same GPT-2 tokenizer is deterministic (Kumar).
+                    </p>
+
+                    <h3 class="essay-section-heading">Word2Vec</h3>
+
+                    <p>
+                        From our study of natural language processing, we can explore how computers represent human language numerically. One earlier approach is the Bag of Words model, which represents text by counting how often each word appears. Although this method is simple and useful for some tasks, it has clear limitations because it ignores word order and does not directly represent relationships between words (Kharche).
+                    </p>
+
+                    <p>
+                        For example, a basic Bag of Words model cannot easily recognize that “king” and “queen” are closely related just from their individual word counts. To address some of these limitations, researchers developed word embedding methods. One important example is <strong>Word2Vec</strong>, introduced by Mikolov and his colleagues in 2013 (Mikolov et al.).
+                    </p>
+
+                    <p>
+                        Instead of simply counting words, Word2Vec learns to represent each word as a list of numbers called a <strong>word embedding</strong>. You can think of these embeddings as coordinates on a map. Words that appear in similar contexts tend to have similar vector representations, while words used in very different contexts may have more distant representations (Mikolov et al.).
+                    </p>
+
+                    <p>
+                        A simple example helps show why this is useful. Suppose a model reads thousands of sentences like “The dog chased the cat” and “The puppy chased the kitten.” Because “dog” and “puppy” appear in similar contexts, Word2Vec may learn vector representations that are close to each other. It can also capture certain relationships between words. For example, the vector relationship <em>King - Man + Woman</em> may point toward a position close to the Queen (Mikolov et al.).
+                    </p>
+
+                    <p>
+                        In short, Word2Vec moves beyond basic word counting by learning relationships between words from their surrounding contexts. Instead of representing words as isolated labels, it creates numerical vectors that allow a machine learning model to recognize patterns and similarities in language more effectively.
+                    </p>
+
+                    <h3 class="essay-section-heading">Conclusion</h3>
+
+                    <p>
+                        In this essay, I explored two important concepts in natural language processing: tokenization and Word2Vec. Tokenization converts text into smaller units and numerical IDs, allowing a language model such as GPT-2 to process text. Word2Vec goes a step further by learning numerical representations that capture relationships between words. Both concepts helped me understand that computers do not process human language in the same way people do. Instead, they rely on numerical representations and patterns learned from data to work with language.
+                    </p>
+                </div>
+
+                <section class="works-cited-section">
+                    <h3 class="works-cited-heading">Works Cited</h3>
+
+                    <div class="works-cited-list">
+                        <p class="citation-entry">
+                            Kumar, Ganessh. “Understanding GPT-2 Tokenization.” <em>Ganessh Kumar</em>, 11 Oct. 2026,
+                            <a href="https://www.ganesshkumar.com/articles/2026-10-11-understanding-gpt2-tokenization/" target="_blank" rel="noopener noreferrer">https://www.ganesshkumar.com/articles/2026-10-11-understanding-gpt2-tokenization/</a>. Accessed 6 Dec. 2026.
+                        </p>
+
+                        <p class="citation-entry">
+                            Amit Kharche. “Natural Language Processing Basics: From Tokenization to Word Embeddings.” <em>Medium</em>, 25 May 2025,
+                            <a href="https://medium.com/@amitkharche/natural-language-processing-basics-from-tokenization-to-word-embeddings-14e4f7d2bb20" target="_blank" rel="noopener noreferrer">https://medium.com/@amitkharche/natural-language-processing-basics-from-tokenization-to-word-embeddings-14e4f7d2bb20</a>. Accessed 6 Dec. 2026.
+                        </p>
+
+                        <p class="citation-entry">
+                            Mikolov, Tomas, et al. <em>Efficient Estimation of Word Representations in Vector Space</em>. 2013,
+                            <a href="https://arxiv.org/pdf/1301.3781" target="_blank" rel="noopener noreferrer">https://arxiv.org/pdf/1301.3781</a>. Accessed 6 Dec. 2026.
+                        </p>
+                    </div>
+                </section>
+            </article>
+
+            <a href="index.html" class="button-outline">← Back to Home</a>
         </section>
     </main>
-
-    <script src="outcomes-content.js"></script>
-    <script src="outcomes-render.js"></script>
 </body>
 </html>
