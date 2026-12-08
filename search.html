@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -30,18 +31,175 @@
                 Describe how core AI techniques such as search and adversarial reasoning are used to model intelligent behavior.
             </h2>
 
-            <div id="essay-content"
-                 class="essay-content"
-                 data-outcome="search">
-            </div>
+            <article class="essay-content">
+
+                <h2 class="essay-title">
+                    AI Search and Reasoning
+                </h2>
+
+                <div class="essay-paragraphs">
+
+                    <p>
+                        In our AI Search and Reasoning lectures, we have covered several approaches to how AI makes decisions, including policies, game trees, alpha-beta pruning, and reinforcement learning. Among these topics, I found reinforcement learning particularly interesting because it allows an AI agent to learn from its interactions with an environment rather than relying entirely on predefined instructions. I want to explore Q-learning in more detail, as reinforcement learning has important applications in robotics and autonomous systems. One example is self-driving cars, where AI needs to make decisions in constantly changing environments.
+                    </p>
+
+                    <h3 class="essay-section-heading">
+                        Reinforcement Learning and Self-Driving Cars
+                    </h3>
+
+                    <p>
+                        Self-driving cars are designed to navigate roads, recognize traffic conditions, and make decisions without requiring the driver to control every movement. However, real-world driving is complicated by unusual situations, such as unexpected obstacles, animals crossing the road, and vehicles behaving unpredictably. Reinforcement learning offers one approach to improving how AI systems respond to these situations. Tesla has publicly advertised a Reinforcement Learning Engineer position that involves using reinforcement learning techniques to improve the planning and reasoning capabilities of its self-driving models (Tesla).
+                    </p>
+
+                    <p>
+                        In reinforcement learning, an AI agent learns by interacting with an environment. At each step, the agent observes a state, chooses an action, and receives a reward based on the outcome. The environment then changes into a new state, and the process continues. For example, imagine a self-driving car approaching an animal that suddenly enters the road. The state includes the vehicle's position, speed, and the animal's location. Possible actions include braking, slowing down, or steering away if it is safe. A reward system can encourage safer actions while penalizing dangerous outcomes, such as collisions. Over repeated training experiences, the agent can learn which actions tend to produce better results.
+                    </p>
+
+                    <p>
+                        One important algorithm used to explain this process is Q-learning. It estimates the long-term value of taking a particular action in a particular state. Rather than considering only the immediate reward, the agent also considers the potential rewards of future states. In this way, the agent can learn to choose actions that produce better long-term outcomes instead of simply seeking an immediate reward. This helps explain how an AI system could learn to prioritize safety over short-term convenience (Watkins and Dayan 279–92).
+                    </p>
+
+                    <p>
+                        The Q-learning update formula is:
+                    </p>
+
+                    <div class="equation-container" role="group" aria-label="Q-learning update formula">
+
+                        <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+                            <mrow>
+                                <msub>
+                                    <mi>Q</mi>
+                                    <mtext>new</mtext>
+                                </msub>
+                                <mo>(</mo>
+                                <mi>s</mi>
+                                <mo>,</mo>
+                                <mi>a</mi>
+                                <mo>)</mo>
+                                <mo>←</mo>
+                                <mi>Q</mi>
+                                <mo>(</mo>
+                                <mi>s</mi>
+                                <mo>,</mo>
+                                <mi>a</mi>
+                                <mo>)</mo>
+                                <mo>+</mo>
+                                <mi>α</mi>
+                                <mo>[</mo>
+                                <mi>r</mi>
+                                <mo>+</mo>
+                                <mi>γ</mi>
+                                <msub>
+                                    <mi>max</mi>
+                                    <msup>
+                                        <mi>a</mi>
+                                        <mo>′</mo>
+                                    </msup>
+                                </msub>
+                                <mi>Q</mi>
+                                <mo>(</mo>
+                                <msup>
+                                    <mi>s</mi>
+                                    <mo>′</mo>
+                                </msup>
+                                <mo>,</mo>
+                                <msup>
+                                    <mi>a</mi>
+                                    <mo>′</mo>
+                                </msup>
+                                <mo>)</mo>
+                                <mo>−</mo>
+                                <mi>Q</mi>
+                                <mo>(</mo>
+                                <mi>s</mi>
+                                <mo>,</mo>
+                                <mi>a</mi>
+                                <mo>)</mo>
+                                <mo>]</mo>
+                            </mrow>
+                        </math>
+
+                    </div>
+
+                    <p>
+                        In this formula, 
+                        <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
+                            <mrow>
+                                <msub>
+                                    <mi>max</mi>
+                                    <msup>
+                                        <mi>a</mi>
+                                        <mo>′</mo>
+                                    </msup>
+                                </msub>
+                                <mi>Q</mi>
+                                <mo>(</mo>
+                                <msup><mi>s</mi><mo>′</mo></msup>
+                                <mo>,</mo>
+                                <msup><mi>a</mi><mo>′</mo></msup>
+                                <mo>)</mo>
+                            </mrow>
+                        </math>
+                        represents the highest estimated future action value in the next state. Here, 
+                        <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
+                            <msup><mi>s</mi><mo>′</mo></msup>
+                        </math>
+                        and
+                        <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
+                            <msup><mi>a</mi><mo>′</mo></msup>
+                        </math>
+                        refer to the next state and a possible next action. Therefore, during Q-learning, the agent considers how its current action can affect future rewards, rather than focusing only on the immediate result. In the context of a self-driving car, this means considering the long-term consequences of its decisions. For example, when the car detects a red traffic light, it should learn to slow down and stop safely before reaching the intersection. Receiving a positive reward for stopping safely helps the agent learn that this action is better than continuing forward. This shows how Q-learning can help an AI agent evaluate the future consequences of its current actions.
+                    </p>
+
+                    <p>
+                        However, Q-learning is a simplified example of reinforcement learning, and Tesla has not publicly established that its production driving system uses this specific algorithm. Its actual self-driving development involves more complex neural networks and different training methods.
+                    </p>
+
+                    <p>
+                        Reinforcement learning has the potential to improve how autonomous systems adapt to changing environments. Instead of relying entirely on manually written rules, an AI agent can learn from different experiences and evaluate the possible outcomes of its actions. However, this approach also has limitations. An imperfect reward system may encourage undesirable behavior, and an AI model that performs well in training may still struggle with unfamiliar real-world conditions. This is particularly important for self-driving cars because even a small decision-making error can have serious consequences. Therefore, reinforcement learning must be combined with careful testing, additional safety measures, and human oversight.
+                    </p>
+
+                    <h3 class="essay-section-heading">
+                        Conclusion
+                    </h3>
+
+                    <p>
+                        Overall, reinforcement learning provides an interesting example of how AI can learn to make decisions through experience. Through Q-learning, we can understand how an agent evaluates different actions and considers their long-term rewards rather than simply following a fixed set of instructions. Self-driving cars demonstrate why this ability is important, as they must respond to changing road conditions and situations that are difficult to predict in advance. Although reinforcement learning still has limitations, it offers an important approach to developing more adaptable AI systems. From what I have learned in this course, AI reasoning is not only about finding an answer or choosing an action, but also about evaluating its possible consequences and making better decisions over time.
+                    </p>
+
+                </div>
+
+                <section class="works-cited-section">
+
+                    <h3 class="works-cited-heading">
+                        Works Cited
+                    </h3>
+
+                    <div class="works-cited-list">
+
+                        <p class="citation-entry">
+                            Tesla. “Build Your Career at Tesla.” <em>Tesla</em>,
+                            <a href="https://www.tesla.com/careers/search/job/reinforcement-learning-engineer-self-driving-tesla-si-221945" target="_blank" rel="noopener noreferrer">https://www.tesla.com/careers/search/job/reinforcement-learning-engineer-self-driving-tesla-si-221945</a>.
+                            Accessed 4 Nov. 2026.
+                        </p>
+
+                        <p class="citation-entry">
+                            Watkins, Christopher J. C. H., and Peter Dayan. “Q-Learning.” <em>Machine Learning</em>, vol. 8, no. 3–4, May 1992, pp. 279–92,
+                            <a href="https://doi.org/10.1007/bf00992698" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/bf00992698</a>.
+                            Accessed 4 Nov. 2026.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </article>
 
             <a href="index.html" class="button-outline">
                 ← Back to Home
             </a>
+
         </section>
     </main>
-
-    <script src="outcomes-content.js"></script>
-    <script src="outcomes-render.js"></script>
 </body>
 </html>
