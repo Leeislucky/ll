@@ -311,6 +311,19 @@ img {
     margin-bottom: 26px;
 }
 
+.essay-section-heading {
+    color: var(--text);
+    font-size: 1.15rem;
+    font-weight: 650;
+    line-height: 1.5;
+    margin-top: 36px;
+    margin-bottom: 16px;
+}
+
+.essay-paragraphs h3:first-of-type {
+    margin-top: 30px;
+}
+
 .essay-paragraphs p {
     color: var(--text-secondary);
     font-size: 1.04rem;
