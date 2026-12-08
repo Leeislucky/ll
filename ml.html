@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="ML Fundamentals — Lee's portfolio">
+    <meta name="description" content="ML Fundamentals essay for Lee's AI portfolio">
     <title>ML Fundamentals | Lee</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -23,25 +24,165 @@
     <main>
         <section class="outcome-page">
             <p class="label">OUTCOME 04</p>
-
             <h1>ML Fundamentals</h1>
-
             <h2 class="outcome-subtitle">
-                Explain fundamental machine learning approaches and distinguish between major learning paradigms.
+                Explain fundamental machine learning concepts and how models learn from data.
             </h2>
 
-            <div id="essay-content"
-                 class="essay-content"
-                 data-outcome="ml">
-            </div>
+            <article class="essay-content">
+                <h2 class="essay-title">ML Fundamentals</h2>
 
-            <a href="index.html" class="button-outline">
-                ← Back to Home
-            </a>
+                <div class="essay-paragraphs">
+                    <p>
+                        Machine learning does not only mean language models; it includes a much larger field that explores how AI systems learn from data. One useful way to classify machine learning methods is to separate them into supervised and unsupervised learning. From our lectures, I learned that supervised learning uses labeled examples provided in advance, while unsupervised learning works with data that has no labels and tries to discover patterns or structures on its own (from my lecture notes). In this essay, I will explore two important machine learning concepts: K-means clustering as an example of unsupervised learning, and overfitting and underfitting as challenges in model training.
+                    </p>
+
+                    <h3 class="essay-section-heading">
+                        1. K-means Clustering in Medical Assistance
+                    </h3>
+
+                    <p>
+                        K-means clustering is a common unsupervised learning algorithm that groups observations with similar features. The letter <em>K</em> refers to the number of clusters. The algorithm works by repeatedly moving the centroids (the center points of each cluster) to the mean of the observations assigned to them. Because it is computationally efficient and can handle large datasets, K-means has found many practical applications, including medical data analysis.
+                    </p>
+
+                    <p>
+                        The article “Interactive K-Means Clustering Method Based on User Behavior for Different Analysis Target in Medicine” explores how K-means can be applied and improved in medical settings (Lei et al.). A simple example can help illustrate the basic process. Suppose we have three patients with recorded features such as age, tumor size, and symptoms. We choose to divide them into two clusters (so <em>K</em> = 2), but we do not yet know which patients should be grouped together or what patterns the clusters might reveal.
+                    </p>
+
+                    <p>
+                        The algorithm then enters its iterative loop:
+                    </p>
+
+                    <ol>
+                        <li>
+                            Each observation (patient) is assigned to the nearest centroid by calculating the distance between the patient's feature values and the current centroids.
+                        </li>
+                        <li>
+                            Each centroid is moved to the mean of all the observations currently assigned to it.
+                        </li>
+                        <li>
+                            These two steps repeat until the centroids no longer move significantly.
+                        </li>
+                    </ol>
+
+                    <p>
+                        After the process converges, we might find that patient 1 and patient 2 are grouped together, while patient 3 forms the second cluster.
+                    </p>
+
+                    <p>
+                        However, this result is not necessarily clinically correct. Numerical data alone may not capture the full picture of a patient. An experienced doctor might look at the same data and decide that patient 2 should actually belong to the second cluster.
+                    </p>
+
+                    <p>
+                        This is where the article goes deeper into real-world medical use. It explains that different features can carry different levels of importance. By allowing doctors to provide feedback on the clustering results, the method can adjust the weights assigned to different features. In this example, the doctor's correction of patient 2's cluster assignment becomes feedback that helps the algorithm adjust those feature weights. The article uses an optimization method to make these adjustments. This creates an interactive, human-in-the-loop version of K-means clustering that combines the algorithm's efficiency with clinical judgment.
+                    </p>
+
+                    <p>
+                        It is important to remember that K-means itself does not diagnose diseases. Instead, it identifies groups of similar data points. Doctors still need to interpret the results and determine whether the patterns are medically meaningful.
+                    </p>
+
+                    <h3 class="essay-section-heading">
+                        2. Overfitting and Underfitting
+                    </h3>
+
+                    <p>
+                        From our lectures, we were introduced to overfitting and underfitting. These two concepts are especially important to me as a machine learning fan because they form a core part of how we evaluate a model's actual capability.
+                    </p>
+
+                    <p>
+                        To understand these concepts more clearly, I will use polynomial models to illustrate how model complexity affects performance. Rod Rivera's article, “Model Capacity and Overfitting Explained With Polynomials,” provides a similar explanation using polynomial examples (Rivera).
+                    </p>
+
+                    <p>
+                        According to IBM, overfitting happens when a model performs well on its training data but poorly on new data because it has learned specific details or noise instead of general patterns. In contrast, underfitting happens when a model is too simple to capture the important patterns in the data (Mucci).
+                    </p>
+
+                    <p>
+                        In short, overfitting can happen when a model is too complex or is trained for too many iterations. Underfitting can happen when a model is too simple or has not been trained enough.
+                    </p>
+
+                    <p>
+                        In the lab, we already saw what happens when we train a model for too many epochs. Now I want to look at another factor: how the model's complexity affects its ability to learn patterns.
+                    </p>
+
+                    <p>
+                        Imagine we have a sequence of physics lab measurements that follow an exponential relationship. Real data is never a perfect curve; it has natural ups and downs caused by measurement noise. The goal of a machine learning model is to find a function that captures the underlying pattern while avoiding unnecessary attention to the noise.
+                    </p>
+
+                    <p>
+                        A neural network uses weights and biases to process its inputs. During training, it adjusts these parameters to reduce the difference between its predictions and the actual values, which is measured by a loss function. We can compare two mathematical models to illustrate how different levels of complexity affect fitting:
+                    </p>
+
+                    <ul>
+                        <li>
+                            <strong>A very simple model:</strong> a linear function,
+                            <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+                                <mrow>
+                                    <mi>y</mi><mo>=</mo><mi>w</mi><mi>x</mi><mo>+</mo><mi>b</mi>
+                                </mrow>
+                            </math>.
+                        </li>
+                        <li>
+                            <strong>A very complex model:</strong> a high-degree polynomial, for example,
+                            <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+                                <mrow>
+                                    <mi>y</mi><mo>=</mo>
+                                    <msub><mi>w</mi><mn>1</mn></msub>
+                                    <msup><mi>x</mi><mn>100</mn></msup>
+                                    <mo>+</mo>
+                                    <msub><mi>w</mi><mn>2</mn></msub>
+                                    <msup><mi>x</mi><mn>99</mn></msup>
+                                    <mo>+</mo><mo>⋯</mo><mo>+</mo>
+                                    <msub><mi>w</mi><mn>100</mn></msub>
+                                    <mi>x</mi><mo>+</mo><mi>b</mi>
+                                </mrow>
+                            </math>.
+                        </li>
+                    </ul>
+
+                    <p>
+                        The linear model cannot bend enough to follow the nonlinear trend, so it underfits. Its predictions remain too straight, and its errors stay relatively high on both the training and validation data.
+                    </p>
+
+                    <p>
+                        The high-degree polynomial has much more flexibility. It can twist and turn to fit many small ups and downs in the training data. It may drive the training loss very low, but some of those details are only measurement noise rather than part of the underlying relationship. When evaluated on new data, its performance may drop sharply. This is a classic example of overfitting.
+                    </p>
+
+                    <p>
+                        Both models can fail to represent the underlying relationship well, but in opposite ways. One is too rigid; the other is too flexible and may memorize noise instead of learning the general pattern.
+                    </p>
+
+                    <h3 class="essay-section-heading">Conclusion</h3>
+
+                    <p>
+                        In this essay, I examined two core machine learning concepts: K-means clustering and the trade-off between overfitting and underfitting. Ultimately, effective machine learning depends less on sheer complexity or minimal training error and more on generalizing meaningful patterns to unseen data.
+                    </p>
+                </div>
+
+                <section class="works-cited-section">
+                    <h3 class="works-cited-heading">Works Cited</h3>
+
+                    <div class="works-cited-list">
+                        <p class="citation-entry">
+                            Lei, Yang, et al. “Interactive K-Means Clustering Method Based on User Behavior for Different Analysis Target in Medicine.” <em>Computational and Mathematical Methods in Medicine</em>, vol. 2017, Hindawi Publishing Corporation, Jan. 2017, pp. 1–9,
+                            <a href="https://doi.org/10.1155/2017/4915828" target="_blank" rel="noopener noreferrer">https://doi.org/10.1155/2017/4915828</a>. Accessed 5 Dec. 2026.
+                        </p>
+
+                        <p class="citation-entry">
+                            Mucci, TIm. “Overfitting Vs. Underfitting.” <em>Ibm.Com</em>, 11 Dec. 2024,
+                            <a href="https://www.ibm.com/think/topics/overfitting-vs-underfitting" target="_blank" rel="noopener noreferrer">https://www.ibm.com/think/topics/overfitting-vs-underfitting</a>. Accessed 5 Dec. 2026.
+                        </p>
+
+                        <p class="citation-entry">
+                            Rivera, Rod. “Model Capacity and Overfitting Explained With Polynomials.” <em>Prof Rod</em>, 24 Nov. 2026,
+                            <a href="https://www.profrod.ai/notes/model-capacity-and-overfitting-explained-with-polynomials" target="_blank" rel="noopener noreferrer">https://www.profrod.ai/notes/model-capacity-and-overfitting-explained-with-polynomials</a>. Accessed 5 Dec. 2026.
+                        </p>
+                    </div>
+                </section>
+            </article>
+
+            <a href="index.html" class="button-outline">← Back to Home</a>
         </section>
     </main>
-
-    <script src="outcomes-content.js"></script>
-    <script src="outcomes-render.js"></script>
 </body>
 </html>
